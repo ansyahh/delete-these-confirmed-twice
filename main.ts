@@ -40,6 +40,15 @@ if (!subject.endsWith("confirmed twice")) {
 if (!subject.startsWith("App deleted")) {
   throw new Error("the accusation has to open the line");
 }
+// The folder name is the reporter's own instruction, quoted back.
+// If it ever softens into something neutral, the app stops being
+// acquitted by the evidence and the line is just a complaint.
+if (!subject.includes("folder called 'delete these'")) {
+  throw new Error("the folder name must quote the reporter's instruction");
+}
+if (evidence.length !== 2) {
+  throw new Error("exactly two pieces of evidence: the folder, the confirmation");
+}
 
 const destination = "/output/entry.txt";
 mkdirSync(dirname(destination), { recursive: true });
